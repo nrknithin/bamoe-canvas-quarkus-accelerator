@@ -2,7 +2,7 @@
 
 # `<Your project's title>`
 
-> _This project was auto-generated from the BAMOE Canvas Accelerator `Quarkus (DMN)`, and enables Decisions and Rules. It's built on [Quarkus](https://quarkus.io/), the Supersonic Subatomic Java Framework._
+> _This project was auto-generated from the BAMOE Canvas Accelerator `Quarkus (Full)`, and enables Processes, Decisions, and Rules. It's built on [Quarkus](https://quarkus.io/), the Supersonic Subatomic Java Framework._
 >
 > **NOTE**: Some properties configured in `src/main/resources/application.properties` have to be updated replacing the `<TODO>` placeholder with actual values for your usage.
 
@@ -15,7 +15,7 @@
 ### In dev mode
 
 ```shell script
-mvn clean quarkus:dev
+mvn clean quarkus:dev -Pdevelopment
 ```
 
 Dev mode enables a number of helpful features while developing the project:
@@ -24,6 +24,7 @@ Dev mode enables a number of helpful features while developing the project:
 - Live-reloading both in the browser and for Java code
 - Automatic test execution
 - OpenAPI specifications for HTTP endpoints
+- [Dev UI](https://quarkus.io/guides/dev-ui) resources, including a [Dev UI dedicated for Processes @ localhost:8080](http://localhost:8080/q/dev-ui/com.ibm.bamoe.bamoe-quarkus-devui/process-instances).
 
 ### As a JAR
 
@@ -62,6 +63,32 @@ If you want to learn more about building native executables, please consult http
 
 ---
 
+### Using the BAMOE Gen AI Task
+
+This project comes bundled with the `com.ibm.bamoe:bamoe-gen-ai-task-work-item-handler-quarkus` addon, and if your workflow uses the BAMOE Gen AI Task, you will need to configure the required AI Providers.
+
+Set the following properties in the `application.properties` file to configure each AI Provider.
+
+```properties
+# watsonx
+bamoe.workflow.gen-ai-task.provider.watsonx.base-url=<WATSONX_BASE_URL>
+bamoe.workflow.gen-ai-task.provider.watsonx.api-key=<API_KEY>
+bamoe.workflow.gen-ai-task.provider.watsonx.project-id=<PROJECT_KEY>
+bamoe.workflow.gen-ai-task.provider.watsonx.log-requests=<true/false>
+bamoe.workflow.gen-ai-task.provider.watsonx.log-responses=<true/false>
+
+# Ollama
+bamoe.workflow.gen-ai-task.provider.ollama.base-url=<OLLAMA_BASE_URL> # Usually http://localhost:11434
+bamoe.workflow.gen-ai-task.provider.ollama.log-requests=<true/false>
+bamoe.workflow.gen-ai-task.provider.ollama.log-responses=<true/false>
+
+# OpenAI
+bamoe.workflow.gen-ai-task.provider.openai.base-url=<OPENAI_BASE_URL>
+bamoe.workflow.gen-ai-task.provider.openai.api-key=<API_KEY>
+bamoe.workflow.gen-ai-task.provider.openai.log-requests=<true/false>
+bamoe.workflow.gen-ai-task.provider.openai.log-responses=<true/false>
+```
+
 ### _Notes on provided code and how to evolve this application_
 
 > The `src/main/resources/application.properties` file contains the basic properties for the project, enabling:
@@ -69,14 +96,16 @@ If you want to learn more about building native executables, please consult http
 > - CORS protection
 > - OpenAPI Specifications
 > - Swagger UI
+> - PostgreSQL setup
 > - Secured endpoints with OIDC
+> - Secured connections with BAMOE Management Console
 >
 > Add any additional code, BAMOE resource files, and/or properties to their appropriate places following Apache Maven's standard project layout:
 >
 > - `src/main/java/`
 >   - For Java production code.
 > - `src/main/resources/`
->   - For production configuration files and Decisions (`.dmn`), Rules (`.drl`), Excel Decision Tables (`.xslx`), and others.
+>   - For production configuration files and Decisions (`.dmn`), Processes (`.bpmn`), Rules (`.drl`), Excel Decision Tables (`.xslx`), and others.
 > - `src/test/java/`
 >   - For Java test code.
 > - `src/test/resources/`
