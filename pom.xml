@@ -19,9 +19,10 @@
     <version.maven-surefire-plugin>3.3.1</version.maven-surefire-plugin>
 
     <version.quarkus>3.20.3</version.quarkus>
-    <version.bamoe>9.3.1-ibm-0001</version.bamoe>
+    <version.bamoe>9.3.1-ibm-0002</version.bamoe>
 
     <version.io.vertx>4.5.22</version.io.vertx>
+    <version.org.apache.commons.lang3>3.18.0</version.org.apache.commons.lang3>
   </properties>
 
   <dependencyManagement>
@@ -31,6 +32,11 @@
         <groupId>io.vertx</groupId>
         <artifactId>vertx-web</artifactId>
         <version>${version.io.vertx}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
+        <version>${version.org.apache.commons.lang3}</version>
       </dependency>
       <!-- End of version overrides. -->
 
